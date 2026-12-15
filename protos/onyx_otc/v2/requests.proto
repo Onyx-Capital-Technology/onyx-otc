@@ -114,6 +114,12 @@ message OptionContractsChannel {
   repeated string symbols = 1;
 }
 
+// How margined accounts are margined, live
+message MarginChannel {
+  // Empty means every account the user can see
+  repeated string account_ids = 1;
+}
+
 message Subscribe {
   oneof channel {
     ServerInfoChannel server_info = 1;
@@ -129,6 +135,7 @@ message Subscribe {
     ManualRfqChannel manual_rfq = 11;
     ManualRfqRequestsChannel manual_rfq_requests = 12;
     OptionContractsChannel option_contracts = 13;
+    MarginChannel margin = 14;
   }
 }
 
@@ -147,6 +154,7 @@ message Unsubscribe {
     ManualRfqCancel manual_rfq = 11;
     ManualRfqRequestsChannel manual_rfq_requests = 12;
     OptionContractsChannel option_contracts = 13;
+    MarginChannel margin = 14;
   }
 }
 
