@@ -99,6 +99,33 @@ enum Channel {
   CHANNEL_MANUAL_RFQ = 9;
   CHANNEL_MANUAL_RFQ_REQUESTS = 10;
   CHANNEL_OPTION_CONTRACTS = 11;
+  CHANNEL_MARGIN = 12;
+}
+
+enum MarginStatus {
+  MARGIN_STATUS_UNSPECIFIED = 0;
+  MARGIN_STATUS_OK = 1;
+  // Equity is below the warning level: still free to trade
+  MARGIN_STATUS_WARNING = 2;
+  // Below maintenance margin: risk-reducing trades only
+  MARGIN_STATUS_CALLED = 3;
+  // A price is missing, so margin cannot be worked out: risk-reducing trades only
+  MARGIN_STATUS_UNPRICED = 4;
+  MARGIN_STATUS_LIQUIDATING = 5;
+}
+
+enum MarginStructure {
+  MARGIN_STRUCTURE_UNSPECIFIED = 0;
+  MARGIN_STRUCTURE_FLAT = 1;
+  MARGIN_STRUCTURE_SPREAD = 2;
+}
+
+enum MarginComponentKind {
+  MARGIN_COMPONENT_KIND_UNSPECIFIED = 0;
+  MARGIN_COMPONENT_KIND_OUTRIGHT = 1;
+  MARGIN_COMPONENT_KIND_CALENDAR = 2;
+  MARGIN_COMPONENT_KIND_COMBO = 3;
+  MARGIN_COMPONENT_KIND_COMBO_CALENDAR = 4;
 }
 
 enum OptionSide {

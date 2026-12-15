@@ -286,6 +286,85 @@ message OptionContracts {
   repeated OptionContract option_contracts = 1;
 }
 
+message MarginPosition {
+  // As traded: spreads and composites whole
+  TradableSymbol symbol = 1;
+  Decimal lots = 2;
+  Decimal avg_entry = 3;
+  optional Decimal mark = 4;
+  optional Decimal upnl = 5;
+}
+
+message MarginCredit {
+  Decimal credit_limit = 1;
+  Decimal vm_credit_limit = 2;
+  Decimal im_credit_used = 3;
+  Decimal im_credit_unused = 4;
+  // Unset without an IM credit line
+  optional Decimal im_utilisation_pct = 5;
+  Decimal cash_funded_margin = 6;
+  Decimal vm_used = 7;
+  Decimal vm_utilisation_pct = 8;
+  Decimal withdrawable = 9;
+}
+
+message MarginComponentLeg {
+  string contract = 1;
+  Decimal lots_per_unit = 2;
+}
+
+// One piece of the split the account is margined on
+message MarginComponent {
+  MarginComponentKind kind = 1;
+  // The ladder it is charged on
+  string product = 2;
+  MarginStructure structure = 3;
+  repeated MarginComponentLeg legs = 4;
+  Decimal lots = 5;
+  Decimal notional = 6;
+  Decimal im = 7;
+}
+
+message MarginBand {
+  uint32 tier = 1;
+  Decimal lower = 2;
+  // Unset for the top band
+  optional Decimal upper = 3;
+  Decimal rate_bps = 4;
+  Decimal notional = 5;
+  Decimal margin = 6;
+}
+
+// One ladder's charge: the notional of its components across its bands
+message MarginLadder {
+  string product = 1;
+  MarginStructure structure = 2;
+  Decimal notional = 3;
+  Decimal im = 4;
+  optional Decimal effective_rate = 5;
+  repeated MarginBand bands = 6;
+}
+
+message MarginView {
+  string account_id = 1;
+  MarginStatus status = 2;
+  // VM credit fully used: deposit required
+  bool credit_called = 3;
+  Decimal cash = 4;
+  Decimal equity = 5;
+  // Equity plus credit
+  Decimal cover = 6;
+  // Initial margin
+  Decimal im = 7;
+  Decimal warn = 8;
+  // Maintenance margin
+  Decimal mm = 9;
+  MarginCredit credit = 10;
+  repeated MarginPosition positions = 11;
+  repeated MarginComponent components = 12;
+  repeated MarginLadder ladders = 13;
+}
+
 message ChannelMessage {
   Channel channel = 1;
   google.protobuf.Timestamp timestamp = 2;
@@ -303,6 +382,7 @@ message ChannelMessage {
     ManualRfqRequests manual_rfq_requests = 19;
     OptionContracts option_contracts = 20;
     OptionContract option_contract = 21;
+    MarginView margin = 22;
   }
 }
 
